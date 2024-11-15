@@ -46,8 +46,7 @@ classDiagram
     UniversityContext : +DbSet~Schedule~ schedules
     UniversityContext : +DbSet~Subject~ subjects
     UniversityContext : +DbSet~Enrollment~ enrollments
-    UniversityContext : +DbSet~Student~ students
-    UniversityContext : +DbSet~Professor~ professors
+    UniversityContext : +DbSet~User~ users
     UniversityContext : +DbSet~Attendance~ attendances
 ```
 
