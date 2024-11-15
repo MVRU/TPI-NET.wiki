@@ -1,10 +1,9 @@
-# ![image](https://github.com/user-attachments/assets/39abf2f8-3e98-4ea4-a545-384bb21f0208) **Trabajo Práctico Integrador: Seguimiento de Asistencia Académica**
+# ![image](https://github.com/user-attachments/assets/39abf2f8-3e98-4ea4-a545-384bb21f0208) **Seguimiento de Asistencia Académica**
 
-### **Asignatura:** [Tecnologías de Desarrollo de Software IDE](https://github.com/NetUTNRosario/Labs)
-**Comisión:** 3EK01  
-**Estado:** `Pendiente`
+- **Asignatura:** [Tecnologías de Desarrollo de Software IDE](https://github.com/NetUTNRosario/Labs)
+- **Comisión:** 3EK01  
+- **Estado:** `Pendiente`
 
----
 
 ## 👥 **Grupo N°3 - Integrantes**
 - **`50671`** - Gustavo Giampietro
@@ -42,29 +41,31 @@ El sistema incluye:
 
 ```mermaid
 classDiagram
-    University "1" -- "*" User
+    DbContext <|-- UniversityContext
+    UniversityContext : +DbSet~Course~ courses
+    UniversityContext : +DbSet~Schedule~ schedules
+    UniversityContext : +DbSet~Subject~ subjects
+    UniversityContext : +DbSet~Enrollment~ enrollments
+    UniversityContext : +DbSet~Student~ students
+    UniversityContext : +DbSet~Professor~ professors
+    UniversityContext : +DbSet~Attendance~ attendances
+```
+
+```mermaid
+classDiagram
     User <|-- Student
     User <|-- Professor
     User <|-- Admin
-    Professor "**" -- "*" Course
+    Professor "*" -- "*" Course
     Enrollment "1" -- "*" Attendance
     Student "1" -- "*" Enrollment
     Enrollment "*" -- "1" Course
     Course "*" -- "*" Schedule
     Course "*" -- "1" Subject
-    Enrollment "*" -- "1" Status
 
-    class University{
-      +Id: Integer
-      +Description: String
-      +Location: String
-      +getCourses(): List~Course~
-      +getProfessors(): List~Professor~
-      +getStudents(): List~Student~
-    }
     class User{
       +File: String
-      +Role: String
+      +Role: ~enum‎~UserRole
       +Name: String
       +LastName: String
       +Email: String
@@ -86,7 +87,7 @@ classDiagram
         +getCourses(): List~Course~
     }
     class Professor{
-        +Specialization: String
+        +Specialization: ~Enum~ProfessorSpecialization
         +markAttendance(s: Student, c: Course, d: Date): Void
     }
     class Admin{
@@ -95,37 +96,40 @@ classDiagram
     class Enrollment{
         +Id: Integer
         +EnrollmentDate: DateTime
+        +FinalGrade: Real
+        +getEnrollmentStatus(): ~enum‎~EnrollmentStatus
     }
     class Course{
         +Id: Integer
+        +Section: String
         +Year: Integer
         +StartDate: DateTime
         +EndDate: DateTime
         +Quota: Integer
         +getStudents(): List~Student~
         +hasAvailableQuota(): Boolean
+        +getTotalClasses(): Integer
     }
     class Schedule{
         +Id: Integer
-        +Day: String
+        +Day: ~Enum~DayOfWeek
         +StartTime: Time
         +EndTime: Time
     }
-    class Status{
-        +Id: Integer
-        +Description: String
-    }
 
-note for Status "Pendiente, regular, libre, etc."
-note for Admin "Puede ser un bedel o administrativo
-con todos los privilegios"
-note for User "Role puede ser Student, Professor o Admin"
+note for Admin "El cargo (position) puede ser bedel, administrativo
+con todos los privilegios o alguna otra descripción relevante"
+note for Schedule "DayOfWeek: Lunes, Martes, ..., Domingo"
+note for User "UserRole: Student, Professor, Admin"
+note for Enrollment "EnrollmentStatus: Pendiente, Regular, Aprobado, Libre"
+note for Professor "ProfessorSpecialization: Teoría, Práctica, Auxiliar, Otro"
 ```
 
 - **Consideraciones del Modelo:**
-  1. Se omiten métoddos como `create`, `update`, `delete`, `login` y `signin` por considerarse implícitos.
+  1. Se omiten métodos como `create`, `update`, `delete`, `login` y `signin` por considerarse implícitos.
   2. Se omiten tablas intermedias como `CourseSchedule` y `CourseUser`.
   3. Un horario `Schedule` puede asignarse a varios cursos `Courses`, lo que reduce redundancia y facilita la reutilización de horarios comunes al crear cursos.
+  4. Algunos atributos y clases fueron reemplazados por Enumerables `Enum` para que estén limitados a ciertos valores predefinidos.
 
 - **Cuestiones a Resolver:**
   1. ¿Mantener las condiciones de regularidad y promoción en `Subject` o crear una clase específica?
@@ -202,7 +206,3 @@ El atributo `Specialization` del profesor especifica si es de teoría, práctica
 - 💡 [Sugerencias](https://github.com/MVRU/TPI-NET/discussions/categories/ideas) - Lugar para enviar sugerencias y mejoras.
 - 📋 [Kanban Project](https://github.com/users/MVRU/projects/4) - Kanban con las tareas del proyecto.
 - 🏆 [Milestones](https://github.com/MVRU/TPI-NET/milestones) - Seguimiento de hitos del proyecto.
-
----
-
-¡Gracias por seguir el progreso de este proyecto! En caso de preguntas o sugerencias, no dudes en dejarlas en el área de **[Sugerencias](https://github.com/MVRU/TPI-NET/discussions/categories/ideas)**.
