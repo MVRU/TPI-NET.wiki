@@ -68,7 +68,6 @@ classDiagram
       +Name: String
       +LastName: String
       +Email: String
-      +Address: String
       +Password: String
     }
     class Subject{
