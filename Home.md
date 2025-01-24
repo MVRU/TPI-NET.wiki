@@ -46,15 +46,14 @@ classDiagram
     UniversityContext : +DbSet~Schedule~ schedules
     UniversityContext : +DbSet~Subject~ subjects
     UniversityContext : +DbSet~Enrollment~ enrollments
-    UniversityContext : +DbSet~User~ users
     UniversityContext : +DbSet~Attendance~ attendances
+    UniversityContext : +DbSet~Student~ students
+    UniversityContext : +DbSet~Professor~ professors
+    UniversityContext : +DbSet~Admin~ admins
 ```
 
 ```mermaid
 classDiagram
-    User <|-- Student
-    User <|-- Professor
-    User <|-- Admin
     Professor "*" -- "*" Course
     Enrollment "1" -- "*" Attendance
     Student "1" -- "*" Enrollment
@@ -62,14 +61,7 @@ classDiagram
     Course "*" -- "*" Schedule
     Course "*" -- "1" Subject
 
-    class User{
-      +File: String
-      +Role: ~enum‎~UserRole
-      +Name: String
-      +LastName: String
-      +Email: String
-      +Password: String
-    }
+
     class Subject{
       +Id: Integer
       +Description: String
@@ -81,26 +73,38 @@ classDiagram
       +Timestamp: DateTime
     }
     class Student{
+      +Id: String
+      +Name: String
+      +LastName: String
+      +Email: String
+      +Password: String
         +enroll(CourseId: Integer): Void
         +getCourses(): List~Course~
     }
     class Professor{
-        +Specialization: ~Enum~ProfessorSpecialization
+      +Id: String
+      +Name: String
+      +LastName: String
+      +Email: String
+      +Password: String
+        +Speciality: ~Enum~ProfessorSpeciality
         +markAttendance(s: Student, c: Course, d: Date): Void
     }
     class Admin{
+      +Id: String
+      +Name: String
+      +LastName: String
+      +Email: String
+      +Password: String
         +Position: String
     }
     class Enrollment{
         +Id: Integer
         +EnrollmentDate: DateTime
-        +FinalGrade: Real
-        +getEnrollmentStatus(): ~enum‎~EnrollmentStatus
+        +Grade: Real
     }
     class Course{
         +Id: Integer
-        +Section: String
-        +Year: Integer
         +StartDate: DateTime
         +EndDate: DateTime
         +Quota: Integer
@@ -118,9 +122,8 @@ classDiagram
 note for Admin "El cargo (position) puede ser bedel, administrativo
 con todos los privilegios o alguna otra descripción relevante"
 note for Schedule "DayOfWeek: Lunes, Martes, ..., Domingo"
-note for User "UserRole: Student, Professor, Admin"
-note for Enrollment "EnrollmentStatus: Pendiente, Regular, Aprobado, Libre"
-note for Professor "ProfessorSpecialization: Teoría, Práctica, Auxiliar, Otro"
+note for Enrollment "EnrollmentStatus se calcula dinámicamente"
+note for Professor "ProfessorSpeciality: Teoría, Práctica, Auxiliar, Otro"
 ```
 
 - **Consideraciones del Modelo:**
@@ -164,7 +167,7 @@ Cada curso puede tener varios horarios en diferentes días, los cuales deben ges
 - Esto considerando que un curso puede ser impartido por más de un profesor.
 
 #### 2.3.4 Rol de Profesor
-El atributo `Specialization` del profesor especifica si es de teoría, práctica, un auxiliar u otra descripción adicional relevante.
+El atributo `Speciality` del profesor especifica si es de teoría, práctica, un auxiliar u otra descripción adicional relevante.
 
 ## 3. Requerimientos Funcionales
 
